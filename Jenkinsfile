@@ -7,6 +7,7 @@ pipeline {
     }
 
     stages {
+
         stage('Checkout') {
             steps {
                 echo 'Checking out source code'
@@ -17,25 +18,47 @@ pipeline {
         stage('Build') {
             steps {
                 echo 'Building Maven project'
-                bat 'mvn clean package'
+                bat 'mvn clean compile'
             }
         }
 
         stage('Test') {
             steps {
-                echo 'Running JUnit tests'
+                echo 'Running JUnit test cases'
                 bat 'mvn test'
+            }
+            post {
+                always {
+                    junit '**/target/surefire-reports/*.xml'
+                }
+            }
+        }
+
+        stage('Package') {
+            steps {
+                echo 'Packaging Java application'
+                bat 'mvn package -DskipTests'
+            }
+        }
+
+        stage('SonarQube Analysis') {
+            steps {
+                echo 'Running SonarQube analysis'
+
+                withSonarQubeEnv('SonarQube-Local') {
+                    bat 'mvn sonar:sonar'
+                }
             }
         }
     }
 
     post {
         success {
-            echo 'Pipeline executed successfully!'
+            echo 'Jenkins Pipeline Executed Successfully!'
         }
 
         failure {
-            echo 'Pipeline failed!'
+            echo 'Jenkins Pipeline Failed!'
         }
     }
 }
