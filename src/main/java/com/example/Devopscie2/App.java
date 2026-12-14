@@ -1,8 +1,34 @@
 package com.example.Devopscie2;
 
+
+
 import java.util.Scanner;
 
 public class App {
+
+    private int unusedField = 100;
+
+    public int add(int a, int b) {
+        int unusedValue = 50;
+        return a + b;
+    }
+
+    public int subtract(int a, int b) {
+        if (a > b) {
+            return a - b;
+        } else {
+            return a - b;
+        }
+    }
+
+    public void emptyMethod() {
+    }
+
+    public void printResult() {
+        System.out.println("Calculation complete");
+        System.out.println("Calculation complete");
+    }
+
     public static void main(String[] args) {
 
         Scanner sc = new Scanner(System.in);
@@ -27,3 +53,4 @@ public class App {
         sc.close();
     }
 }
+
